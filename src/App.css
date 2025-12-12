@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css?family=Roboto+Slab:100,300,400,700");
+@import url("https://fonts.googleapis.com/css?family=Raleway:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i");
+
+:root {
+  --font-roboto: "Roboto Slab", serif;
+  --font-raleway: "Raleway", sans-serif;
+  --color-dark-bg: #1a1a1a;
+  --color-medium-dark: #2a2a2a;
+  --color-red-accent: #e50914;
+  --color-light-red: #ff333f;
+  --color-text-light: #f0f0f0;
+  --color-text-medium: #a1a1a1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-dark-bg);
+}
+
+.app {
+  padding: 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: 3rem;
+  letter-spacing: 0.9px;
+  background: linear-gradient(90deg, var(--color-light-red), var(--color-red-accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+}
+
+.search {
+  width: 70%;
+  margin: 4rem 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.75rem;
+  border-radius: 3rem;
+  background: var(--color-medium-dark);
+  -webkit-box-shadow: 5px 5px 7px #111, -5px -5px 7px #333;
+  box-shadow: 5px 5px 7px #111, -5px -5px 7px #333;
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  font-size: 1.5rem;
+  font-family: var(--font-raleway);
+  font-weight: 500;
+  padding-right: 1rem;
+  outline: none;
+  color: var(--color-text-light);
+  background: transparent;
+}
+
+.search img {
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+}
+
+.empty {
+  width: 100%;
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.empty h2 {
+  font-size: 1.25rem;
+  color: var(--color-red-accent);
+  font-family: var(--font-raleway);
+}
+
+.container {
+  width: 100%;
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.movie {
+  width: 310px;
+  height: 460px;
+  margin: 1.5rem;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0, 1);
+  box-shadow: 0px 13px 10px -7px rgba(0, 0, 0, 0.1);
+}
+
+.movie:hover {
+  box-shadow: 0px 30px 18px -8px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05, 1.05);
+}
+
+.movie div:nth-of-type(1) {
+  position: absolute;
+  padding: 16px;
+  width: 100%;
+  opacity: 0;
+  top: 0;
+  color: var(--color-light-red);
+}
+
+.movie:hover div:nth-of-type(1) {
+  opacity: 1;
+}
+
+.movie div:nth-of-type(2) {
+  width: 100%;
+  height: 100%;
+}
+
+.movie div:nth-of-type(2) img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.movie div:nth-of-type(3) {
+  z-index: 2;
+  background-color: var(--color-medium-dark);
+  padding: 16px 24px 24px 24px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+}
+
+.movie div:nth-of-type(3) span {
+  font-family: "Raleway", sans-serif;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  color: var(--color-text-medium);
+}
+
+.movie div:nth-of-type(3) h3 {
+  margin-top: 5px;
+  font-family: "Roboto Slab", serif;
+  color: var(--color-red-accent);
+}
+
+@media screen and (max-width: 600px) {
+  .app {
+    padding: 4rem 2rem;
+  }
+
+  .search {
+    padding: 1rem 1.75rem;
+    width: 100%;
+  }
+
+  .search input {
+    font-size: 1rem;
+  }
+
+  .search img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.recommendations {
+  color: var(--color-text-light);
+  width: 100%;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.recommendations h2 {
+  font-size: 2rem;
+  color: var(--color-red-accent);
+  margin-bottom: 2rem;
+}
+
+.list {
+  margin-bottom: 2rem;
+}
+
+.list h3 {
+  font-size: 1.5rem;
+  font-family: var(--font-roboto);
+  color: var(--color-light-red);
+  margin-bottom: 1rem;
+}
+
+.list ul {
+  list-style-type: none;
+  text-align: center;
+}
+
+.list li {
+  font-family: var(--font-raleway);
+  font-size: 1.1rem;
+  padding: 0.25rem 0;
+  color: var(--color-text-medium);
+}
